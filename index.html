@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Расчет стоимости мягких окон ПВХ</title>
+    <style>
+        :root {
+            --primary-bg: #42413B;
+            --secondary-bg: #595049;
+            --accent-color: #CCA670;
+            --text-color: #FCF8EB;
+            --border-color: #CCA670;
+            --highlight-color: #6b7280;
+            --success-color: #C4B7A1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            touch-action: manipulation;
+            font-size: 16px; /* Предотвращает зум на iOS при фокусе */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 10px auto;
+            padding: 10px;
+        }
+
+        .calculator-wrapper {
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1.3;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            background-color: var(--primary-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--text-color);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            min-height: 48px; /* Удобно для тапа */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 0 -8px;
+        }
+
+        .form-col {
+            flex: 1;
+            min-width: 200px;
+            padding: 0 8px;
+        }
+
+        .dimensions-container {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #242424;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .dimensions-container h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .dimension-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .dimension-label {
+            font-weight: 600;
+            min-width: 80px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .dimension-group input {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px; /* Удобная зона нажатия */
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+        }
+
+        .btn-primary:hover {
+            background-color: #eab308;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .results-wrapper {
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .results-header h2 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .result-card {
+            background-color: var(--primary-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-title {
+            font-size: 1rem;
+            color: var(--accent-color);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            word-break: break-word;
+        }
+
+        .info-box {
+            background-color: var(--primary-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .info-box h3 {
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .contact-info {
+            background-color: var(--primary-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            border: 2px solid var(--accent-color);
+        }
+
+        .contact-info p {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            word-break: break-all;
+        }
+
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #333;
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* === МОБИЛЬНЫЕ СТИЛИ === */
+        @media (max-width: 768px) {
+            .container {
+                padding: 8px;
+            }
+            
+            .calculator-wrapper, .results-wrapper {
+                padding: 15px;
+            }
+            
+            .form-col {
+                min-width: 100%;
+            }
+            
+            .dimension-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            
+            .dimension-label {
+                min-width: auto;
+                text-align: left;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-card {
+                padding: 10px;
+            }
+            
+            .btn {
+                padding: 16px 20px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .header p {
+                font-size: 0.95rem;
+            }
+            
+            .form-control {
+                padding: 12px 12px;
+                font-size: 1rem;
+                min-height: 44px;
+            }
+            
+            .dimension-label {
+                font-size: 0.85rem;
+            }
+            
+            .result-title {
+                font-size: 0.95rem;
+            }
+            
+            .result-value {
+                font-size: 1.1rem;
+            }
+            
+            .info-box, .contact-info {
+                font-size: 0.85rem;
+                padding: 10px;
+            }
+            
+            .contact-info p {
+                font-size: 0.95rem;
+            }
+            
+            .btn {
+                padding: 14px 16px;
+                font-size: 1rem;
+                min-height: 48px;
+            }
+            
+            .results-header h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Убираем горизонтальный скролл */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        /* Улучшаем отображение select на мобильных */
+        select.form-control {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23CCA670' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px;
+            padding-right: 35px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .logo img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        .features-list {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .features-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 25px;
+            font-size: 0.95rem;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .show {
+            display: block;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .price-table th, .price-table td {
+            padding: 10px 8px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+        }
+
+        .price-table th {
+            background-color: #242424;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .price-table tr:nth-child(even) {
+            background-color: #242424;
+        }
+
+        .price-table tr:hover {
+            background-color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-wrapper">
+            <div class="header">
+                <h1>МЯГКИЕ ОКНА ИЗ ПВХ ТК ТЕРРИТОРИЯ КОМФОРТА</h1>
+                <p>НАША РАБОТА - ГАРАНТИЯ ВАШЕГО УЮТА</p>
+            </div>
+
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="city">Город</label>
+                        <select id="city" class="form-control" required>
+                            <option value="">Выберите город</option>
+                            <option value="spb">Санкт-Петербург и Ленинградская область</option>
+                            <option value="penza">Пенза и Пензенская область</option>
+                            <option value="moscow">Москва и Московская область</option>
+                            <option value="other">Другие города</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-col">
+                    <div class="">
+                        <label for="film">Пленка</label>
+                        <select id="film" class="form-control" required>
+                            <option value="">Выберите пленку</option>
+                            <option value="transparent">Прозрачная</option>
+                            <option value="tinted">Тонированная</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="windowsCount">Количество окон</label>
+                        <select id="windowsCount" class="form-control" required>
+                            <option value="">Выберите количество</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="fastener">Крепеж</label>
+                        <select id="fastener" class="form-control" required>
+                            <option value="">Выберите крепеж</option>
+                            <option value="eyelets">Люверсы</option>
+                            <option value="plasticStraps">Пластиковые ремешки</option>
+                            <option value="nylonClips">Полиамидные скобы</option>
+                            <option value="metalClips">Металлические скобы</option>
+                            <option value="frenchLocks">Французские замки</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="zipperLength">Длина молнии, м</label>
+                        <input type="number" id="zipperLength" class="form-control" step="0.01" min="0" 
+                               inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" placeholder="Введите длину молнии" 
+                                value="0" required>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dimensionsContainer" class="dimensions-container hidden">
+                <h3>Введите размеры окон</h3>
+                <div id="dimensionsInputs"></div>
+            </div>
+
+            <div class="form-row" style="margin-top: 20px;">
+                <div class="form-col">
+                    <button id="calculateBtn" class="btn btn-primary">Рассчитать стоимость</button>
+                </div>
+            </div>
+
+            <div id="loading" class="loading">
+                <div class="loading-spinner"></div>
+                <p>Выполняется расчет...</p>
+            </div>
+        </div>
+
+        <div id="results" class="results-wrapper">
+            <div class="results-header">
+                <h2>Результаты расчета мягких окон ПВХ</h2>
+            </div>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <div class="result-title">Общая площадь окон</div>
+                    <div id="areaResult" class="result-value">0.00 м²</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Площадь готового окна</div>
+                    <div id="totalAreaResult" class="result-value">0.00 м²</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Стоимость ПВХ окон</div>
+                    <div id="windowsCostResult" class="result-value">0 руб.</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Стоимость ремешков</div>
+                    <div id="strapsCostResult" class="result-value">0 руб.</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Стоимость молнии</div>
+                    <div id="zipperCostResult" class="result-value">0 руб.</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Предварительная стоимость без учета монтажа</div>
+                    <div id="totalWithoutInstallationResult" class="result-value">0 руб.</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Монтаж на дерево (не менее 10 000 руб)</div>
+                    <div id="woodInstallationResult" class="result-value">0 руб.</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-title">Монтаж на металл (не менее 10 000 руб)</div>
+                    <div id="metalInstallationResult" class="result-value">0 руб.</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>Дополнительная информация:</h3>
+                <p id="additionalInfo">Пленка ПВХ 700 микрон: прозрачная или тонированная, зависит от ввода информации. Крепеж: люверсы, пластиковые ремешки, полиамидные скобы, металлические скобы или французские замки в зависимости от введенной информации. Стоимость тракторной молнии: если выбрано Пенза и Пензенская область, Москва и Московская область, Другие города 850 руб 1 метр или если выбрано Санкт-Петербург и Ленинградская область 1600 руб 1 метр. Стоимость монтажа на деревянную поверхность: 600 руб 1 м2 если выбрано Пенза и Пензенская область, 700 руб 1 м2, если выбрано Москва и Московская область, Другие города и 800 руб 1 м2 если выбрано Санкт-Петербург и Ленинградская область. Стоимость монтажа на металлическую поверхность: 800 руб 1 м2 если выбрано Пенза и Пензенская область, или 900 руб 1 м2, если выбрано Санкт-Петербург и Ленинградская область, Москва и Московская область, Другие города.</p>
+            </div>
+
+            <div class="contact-info">
+                <p>🌿 Телефон 9956017892 Марина, Max +79952824484</p>
+                <p><a href="http://www.terrcomfort.ru" target="_blank">www.terrcomfort.ru</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === МОБИЛЬНЫЕ УЛУЧШЕНИЯ: предотвращение зума при фокусе на input ===
+        document.addEventListener('DOMContentLoaded', function() {
+            // Предотвращаем нежелательный зум на мобильных при фокусе на поля ввода
+            const inputs = document.querySelectorAll('input[type="number"], input[type="text"]');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    // На мобильных устройствах устанавливаем небольшой отступ, чтобы поле не перекрывалось клавиатурой
+                    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                        setTimeout(() => {
+                            this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }, 300);
+                    }
+                });
+            });
+
+            // Улучшаем обработку нажатий на кнопках
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('touchstart', function() {
+                    this.style.opacity = '0.9';
+                }, { passive: true });
+                btn.addEventListener('touchend', function() {
+                    this.style.opacity = '1';
+                }, { passive: true });
+            });
+
+            // === ОСНОВНОЙ КОД КАЛЬКУЛЯТОРА ===
+            const citySelect = document.getElementById('city');
+            const filmSelect = document.getElementById('film');
+            const windowsCountSelect = document.getElementById('windowsCount');
+            const fastenerSelect = document.getElementById('fastener');
+            const zipperLengthInput = document.getElementById('zipperLength');
+            const dimensionsContainer = document.getElementById('dimensionsContainer');
+            const dimensionsInputs = document.getElementById('dimensionsInputs');
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resultsDiv = document.getElementById('results');
+            const loadingDiv = document.getElementById('loading');
+
+            // Результаты
+            const areaResult = document.getElementById('areaResult');
+            const totalAreaResult = document.getElementById('totalAreaResult');
+            const windowsCostResult = document.getElementById('windowsCostResult');
+            const strapsCostResult = document.getElementById('strapsCostResult');
+            const zipperCostResult = document.getElementById('zipperCostResult');
+            const totalWithoutInstallationResult = document.getElementById('totalWithoutInstallationResult');
+            const woodInstallationResult = document.getElementById('woodInstallationResult');
+            const metalInstallationResult = document.getElementById('metalInstallationResult');
+            const additionalInfo = document.getElementById('additionalInfo');
+
+            // Цены по регионам и типам
+            const prices = {
+                spb: {
+                    transparent: {
+                        eyelets: 1600,
+                        plasticStraps: 1750,
+                        nylonClips: 1950,
+                        metalClips: 2050,
+                        frenchLocks: 2150
+                    },
+                    tinted: {
+                        eyelets: 1950,
+                        plasticStraps: 2100,
+                        nylonClips: 2340,
+                        metalClips: 2460,
+                        frenchLocks: 2580
+                    }
+                },
+                penza: {
+                    transparent: {
+                        eyelets: 1600,
+                        plasticStraps: 1750,
+                        nylonClips: 1950,
+                        metalClips: 2050,
+                        frenchLocks: 2150
+                    },
+                    tinted: {
+                        eyelets: 1950,
+                        plasticStraps: 2100,
+                        nylonClips: 2340,
+                        metalClips: 2460,
+                        frenchLocks: 2580
+                    }
+                },
+                moscow: {
+                    transparent: {
+                        eyelets: 1600,
+                        plasticStraps: 1750,
+                        nylonClips: 1950,
+                        metalClips: 2050,
+                        frenchLocks: 2150
+                    },
+                    tinted: {
+                        eyelets: 1950,
+                        plasticStraps: 2100,
+                        nylonClips: 2340,
+                        metalClips: 2460,
+                        frenchLocks: 2580
+                    }
+                },
+                other: {
+                    transparent: {
+                        eyelets: 1600,
+                        plasticStraps: 1750,
+                        nylonClips: 1950,
+                        metalClips: 2050,
+                        frenchLocks: 2150
+                    },
+                    tinted: {
+                        eyelets: 1950,
+                        plasticStraps: 2100,
+                        nylonClips: 2340,
+                        metalClips: 2460,
+                        frenchLocks: 2580
+                    }
+                }
+            };
+
+            // Цены на ремешки
+            const strapPrices = {
+                spb: 100,
+                penza: 100,
+                moscow: 100,
+                other: 100
+            };
+
+            // Цены на молнию
+            const zipperPrices = {
+                spb: 850,
+                penza: 850,
+                moscow: 850,
+                other: 850
+            };
+
+            // Цены на монтаж
+            const installationPrices = {
+                wood: {
+                    spb: 700,
+                    penza: 600,
+                    moscow: 700,
+                    other: 700
+                },
+                metal: {
+                    spb: 900,
+                    penza: 800,
+                    moscow: 900,
+                    other: 900
+                }
+            };
+
+            // Минимальные цены на монтаж
+            const minInstallationPrices = {
+                wood: {
+                    spb: 10000,
+                    penza: 5000,
+                    moscow: 10000,
+                    other: 5000
+                },
+                metal: {
+                    spb: 10000,
+                    penza: 5000,
+                    moscow: 10000,
+                    other: 5000
+                }
+            };
+
+            // Обработчик изменения количества окон
+            windowsCountSelect.addEventListener('change', function() {
+                const count = parseInt(this.value);
+                if (count > 0) {
+                    dimensionsContainer.classList.remove('hidden');
+                    generateDimensionInputs(count);
+                } else {
+                    dimensionsContainer.classList.add('hidden');
+                }
+            });
+
+            // Генерация полей ввода размеров
+            function generateDimensionInputs(count) {
+                dimensionsInputs.innerHTML = '';
+                
+                for (let i = 1; i <= count; i++) {
+                    const dimensionGroup = document.createElement('div');
+                    dimensionGroup.className = 'dimension-group';
+                    
+                    const widthLabel = document.createElement('label');
+                    widthLabel.className = 'dimension-label';
+                    widthLabel.textContent = `Ширина ${i}, м:`; 
+                    
+                    const widthInput = document.createElement('input');
+                    widthInput.type = 'number';
+                    widthInput.className = 'form-control';
+                    widthInput.step = '0.01';
+                    widthInput.min = '0';
+                    widthInput.inputmode = 'decimal';
+                    widthInput.placeholder = `Ширина ${i}`;
+                    widthInput.id = `width${i}`;
+                    widthInput.required = true;
+                    
+                    const heightLabel = document.createElement('label');
+                    heightLabel.className = 'dimension-label';
+                    heightLabel.textContent = `Высота ${i}, м:`; 
+                    
+                    const heightInput = document.createElement('input');
+                    heightInput.type = 'number';
+                    heightInput.className = 'form-control';
+                    heightInput.step = '0.01';
+                    heightInput.min = '0';
+                    heightInput.inputmode = 'decimal';
+                    heightInput.placeholder = `Высота ${i}`;
+                    heightInput.id = `height${i}`;
+                    heightInput.required = true;
+                    
+                    dimensionGroup.appendChild(widthLabel);
+                    dimensionGroup.appendChild(widthInput);
+                    dimensionGroup.appendChild(heightLabel);
+                    dimensionGroup.appendChild(heightInput);
+                    
+                    dimensionsInputs.appendChild(dimensionGroup);
+                }
+            }
+
+            // Расчет
+            calculateBtn.addEventListener('click', function() {
+                // Проверка всех обязательных полей
+                if (!validateForm()) {
+                    alert('Пожалуйста, заполните все обязательные поля. Если нет молнии, поставьте 0.');
+                    return;
+                }
+
+                // Показываем лоадер
+                loadingDiv.style.display = 'block';
+                resultsDiv.style.display = 'none';
+
+                // Задержка для имитации расчета
+                setTimeout(() => {
+                    calculateResults();
+                    loadingDiv.style.display = 'none';
+                    resultsDiv.style.display = 'block';
+                    
+                    // Прокрутка к результатам на мобильных
+                    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                        resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 800);
+            });
+
+            // Валидация формы
+            function validateForm() {
+                const city = citySelect.value;
+                const film = filmSelect.value;
+                const windowsCount = parseInt(windowsCountSelect.value);
+                const fastener = fastenerSelect.value;
+                const zipperLength = parseFloat(zipperLengthInput.value);
+                
+                if (!city || !film || !windowsCount || !fastener || isNaN(zipperLength)) {
+                    return false;
+                }
+
+                // Проверка размеров окон
+                for (let i = 1; i <= windowsCount; i++) {
+                    const width = parseFloat(document.getElementById(`width${i}`).value);
+                    const height = parseFloat(document.getElementById(`height${i}`).value);
+                    
+                    if (isNaN(width) || isNaN(height) || width <= 0 || height <= 0) {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            // Вычисление результатов
+            function calculateResults() {
+                const city = citySelect.value;
+                const film = filmSelect.value;
+                const windowsCount = parseInt(windowsCountSelect.value);
+                const fastener = fastenerSelect.value;
+                const zipperLength = parseFloat(zipperLengthInput.value);
+
+                // Рассчитываем площадь
+                let totalArea = 0;
+                for (let i = 1; i <= windowsCount; i++) {
+                    const width = parseFloat(document.getElementById(`width${i}`).value);
+                    const height = parseFloat(document.getElementById(`height${i}`).value);
+                    totalArea += width * height;
+                }
+                totalArea = Math.round(totalArea * 100) / 100;
+
+                // Получаем цену за м²
+                const pricePerSquareMeter = prices[city][film][fastener];
+                
+                // Стоимость окон
+                const windowsCost = Math.round(totalArea * pricePerSquareMeter);
+                
+                // Стоимость ремешков
+                let totalWidth = 0;
+                for (let i = 1; i <= windowsCount; i++) {
+                    const width = parseFloat(document.getElementById(`width${i}`).value);
+                    totalWidth += width;
+                }
+                const strapPrice = strapPrices[city];
+                let strapsCost = Math.ceil((totalWidth / 0.6) * strapPrice);
+                strapsCost = Math.ceil(strapsCost / 100) * 100;
+
+                // Стоимость молнии
+                const zipperPrice = zipperPrices[city];
+                const zipperCost = Math.round(zipperLength * zipperPrice);
+
+                // Предварительная стоимость без монтажа
+                const totalWithoutInstallation = windowsCost + strapsCost + zipperCost;
+
+                // Стоимость монтажа на деревянную поверхность
+                const woodInstallationPrice = installationPrices.wood[city];
+                let woodInstallationCost = Math.round(totalArea * woodInstallationPrice);
+                if (woodInstallationCost < minInstallationPrices.wood[city]) {
+                    woodInstallationCost = minInstallationPrices.wood[city];
+                }
+
+                // Стоимость монтажа на металлическую поверхность
+                const metalInstallationPrice = installationPrices.metal[city];
+                let metalInstallationCost = Math.round(totalArea * metalInstallationPrice);
+                if (metalInstallationCost < minInstallationPrices.metal[city]) {
+                    metalInstallationCost = minInstallationPrices.metal[city];
+                }
+
+                // Отображение результатов
+                areaResult.textContent = `${totalArea.toFixed(2)} м²`;
+                totalAreaResult.textContent = `${totalArea.toFixed(2)} м²`;
+                windowsCostResult.textContent = `${windowsCost} руб.`;
+                strapsCostResult.textContent = `${strapsCost} руб.`;
+                zipperCostResult.textContent = `${zipperCost} руб.`;
+                totalWithoutInstallationResult.textContent = `${totalWithoutInstallation} руб.`;
+                woodInstallationResult.textContent = `${woodInstallationCost} руб.`;
+                metalInstallationResult.textContent = `${metalInstallationCost} руб.`;
+
+                // Формирование дополнительной информации
+                let filmText = film === 'transparent' ? 'прозрачная' : 'тонированная';
+                let fastenerText = '';
+                switch(fastener) {
+                    case 'eyelets': fastenerText = 'люверсы'; break;
+                    case 'plasticStraps': fastenerText = 'пластиковые ремешки'; break;
+                    case 'nylonClips': fastenerText = 'полиамидные скобы'; break;
+                    case 'metalClips': fastenerText = 'металлические скобы'; break;
+                    case 'frenchLocks': fastenerText = 'французские замки'; break;
+                }
+
+                let zipperPriceText = city === 'spb' ? '850 руб 1 метр' : '850 руб 1 метр';
+                let woodPriceText = '';
+                let metalPriceText = '';
+
+                switch(city) {
+                    case 'spb':
+                        woodPriceText = '700 руб 1 м2';
+                        metalPriceText = '900 руб 1 м2';
+                        break;
+                    case 'penza':
+                        woodPriceText = '600 руб 1 м2';
+                        metalPriceText = '800 руб 1 м2';
+                        break;
+                    case 'moscow':
+                    case 'other':
+                        woodPriceText = '700 руб 1 м2';
+                        metalPriceText = '900 руб 1 м2';
+                        break;
+                }
+
+                additionalInfo.textContent = `Пленка ПВХ 700 микрон: ${filmText}. Крепеж: ${fastenerText}. Стоимость тракторной молнии: ${zipperPriceText}. Стоимость монтажа на деревянную поверхность: ${woodPriceText}. Стоимость монтажа на металлическую поверхность: ${metalPriceText}. При удаленности постройки дополнительно стоимость ГСМ.`;
+            }
+        });
+    </script>
+</body>
+</html>
